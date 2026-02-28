@@ -31,10 +31,11 @@ def generate_receipt(name, flat, amount, month):
 
     # --- Deployment Path Logic ---
     # Redirects to /tmp ONLY if running on Vercel
+# Deployment Path Logic for Vercel
     if os.path.exists("/tmp"):
         filename = f"/tmp/Receipt_{flat}.pdf"
     else:
-        filename = f"Receipt_{flat}.pdf"
-        
+     filename = f"Receipt_{flat}.pdf"
+
     pdf.output(filename)
     return filename

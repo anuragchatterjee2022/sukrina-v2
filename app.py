@@ -92,17 +92,15 @@ def delete_pdf(filename):
 
 @app.route('/pay', methods=['POST'])
 def pay():
-    # Fetching data from the frontend form
     name = request.form.get('name')
     flat = request.form.get('flat')
     amount = request.form.get('amount')
     
-    # Call the fixed generator
-    # We pass "February 2026" as the default month for this deployment
-    pdf_filename = generate_receipt(name, flat, amount, "February 2026")
+    # This calls your generator which saves to /tmp
+    pdf_path = generate_receipt(name, flat, amount, "February 2026")
     
-    # Send file to user for download
-    return send_file(pdf_filename, as_attachment=True)
+    # Directly download the file from Vercel's temporary memory
+    return send_file(pdf_path, as_attachment=True)
 
 @app.route('/directory')
 def directory():
