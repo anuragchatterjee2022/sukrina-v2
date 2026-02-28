@@ -1,4 +1,4 @@
-from fpdf import FPDF # Matches fpdf in requirements.txt
+from fpdf import FPDF #
 import os
 
 def generate_receipt(name, flat, amount, month):
